@@ -28,3 +28,10 @@ disponibilidade boolean,
 avaliacao decimal(2,1),
 status_cadastro varchar(20) not null);
 
+create table endereco(
+id_endereco int primary key auto_increment,
+rua varchar(40) not null,
+numero varchar(6) not null,
+bairro varchar(50) not null,
+cep varchar(8) not null,
+complemento varchar(100));
