@@ -1,9 +1,604 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel da loja | VERDY</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body><div class="layout"><aside class="sidebar"><a class="brand" href="loja.html"><img src="assets/verdy-logo.png"><span><b>VERDY</b><small>PAINEL DA LOJA</small></span></a><div class="nav-title">Operação</div><nav class="nav"><a class="active" href="loja.html">▦ &nbsp; Visão geral</a><a href="#pedidos">＋ &nbsp; Pedidos</a><a href="#mapa">⌖ &nbsp; Acompanhar entregas</a><a href="#ganhos">＄ &nbsp; Financeiro</a></nav><div class="side-foot">VERDY • Central de ajuda<br>Precisa de suporte? Fale com nossa equipe.</div></aside><main class="main"><nav class="mobile-nav"><a class="active" href="loja.html">Loja</a><a href="entregador.html">Entregador</a><a href="perfil.html">Trocar perfil</a></nav><header class="top"><div><div class="eyebrow">PAINEL DA LOJA</div><h1>Visão geral da operação</h1></div><div class="profile"><span>Mercado Boa Praça</span><div class="avatar">BP</div></div></header>
-<section class="stats"><article class="card"><div class="stat-label">Pedidos em andamento</div><div class="stat-value" id="activeCount">04</div><div class="stat-note">Aguardando ou em rota</div></article><article class="card"><div class="stat-label">Entregas concluídas hoje</div><div class="stat-value">28</div><div class="stat-note">Pedidos finalizados</div></article><article class="card"><div class="stat-label">Entregadores próximos</div><div class="stat-value">09</div><div class="stat-note">Disponíveis na região</div></article><article class="card" id="ganhos"><div class="stat-label">Saldo da loja</div><div class="stat-value">R$ 486,50</div><div class="stat-note">Saldo demonstrativo</div></article></section>
-<section class="cols"><article class="card" id="mapa"><div class="section-title"><h2>Mapa das entregas</h2><span>● Operação demonstrativa</span></div><div id="storeMap" class="map"></div><div class="map-note">Mapa via Leaflet + OpenStreetMap. Os marcadores são exemplos; a localização real virá do backend.</div></article><article class="card"><div class="section-title"><h2>Adicionar pedido</h2><span>NOVO</span></div><form id="orderForm"><div class="field"><label>Identificação do pedido</label><input id="orderName" placeholder="Ex.: Pedido #2051" required></div><div class="field"><label>Endereço de destino</label><input id="orderAddress" placeholder="Rua, número e bairro" required></div><div class="field"><label>Valor da entrega (R$)</label><input id="orderValue" type="number" min="1" step=".5" placeholder="12.50" required></div><button class="btn" type="submit">＋ Adicionar pedido</button></form><p class="notice">No protótipo, o pedido é adicionado à lista local da tela. Ainda não é enviado a um entregador.</p></article></section>
-<section class="card" id="pedidos" style="margin-top:15px"><div class="section-title"><h2>Pedidos recentes</h2><span id="ordersLabel">4 pedidos</span></div><div class="table-scroll"><table class="orders"><thead><tr><th>Pedido</th><th>Destino</th><th>Entregador</th><th>Valor</th><th>Status</th></tr></thead><tbody id="ordersBody"><tr><td><strong>#VD-2048</strong></td><td>Rua das Flores, 120</td><td>Lucas M.</td><td>R$ 12,50</td><td><span class="pill">Em trânsito</span></td></tr><tr><td><strong>#VD-2047</strong></td><td>Av. Central, 890</td><td>Marina S.</td><td>R$ 15,00</td><td><span class="pill blue">Retirado</span></td></tr><tr><td><strong>#VD-2046</strong></td><td>Rua do Porto, 45</td><td>Aguardando</td><td>R$ 10,00</td><td><span class="pill yellow">Buscando entregador</span></td></tr><tr><td><strong>#VD-2045</strong></td><td>Alameda Verde, 72</td><td>João P.</td><td>R$ 13,50</td><td><span class="pill">Concluída</span></td></tr></tbody></table></div></section></main></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
-const map=L.map('storeMap').setView([-23.5505,-46.6333],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
-const shop=[-23.5505,-46.6333];L.marker(shop).addTo(map).bindPopup('Mercado Boa Praça · Loja');const spots=[[-23.544,-46.625],[-23.559,-46.642],[-23.535,-46.647]];spots.forEach((p,i)=>L.marker(p).addTo(map).bindPopup('Pedido VERDY #'+(2048-i)+' · Em andamento'));
-let count=4;document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();count++;const name=document.getElementById('orderName').value;const address=document.getElementById('orderAddress').value;const value=Number(document.getElementById('orderValue').value).toFixed(2).replace('.',',');const tr=document.createElement('tr');tr.innerHTML='<td><strong></strong></td><td></td><td>Aguardando</td><td>R$ '+value+'</td><td><span class="pill yellow">Novo pedido</span></td>';tr.children[0].firstChild.textContent=name;tr.children[1].textContent=address;document.getElementById('ordersBody').prepend(tr);document.getElementById('activeCount').textContent=String(count).padStart(2,'0');document.getElementById('ordersLabel').textContent=count+' pedidos';const marker=L.marker([shop[0]+(Math.random()-.5)*.025,shop[1]+(Math.random()-.5)*.03]).addTo(map).bindPopup(name+' · '+address);marker.openPopup();e.target.reset()});
-</script></body></html>
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Painel da loja | VERDY</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Biblioteca Leaflet para exibição do mapa -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <a class="brand" href="loja.html">
+
+                <img
+                    src="assets/verdy-logo.png"
+                    alt="Logo VERDY"
+                >
+
+                <span>
+                    <b>VERDY</b>
+                    <small>PAINEL DA LOJA</small>
+                </span>
+
+            </a>
+
+            <div class="nav-title">
+                Operação
+            </div>
+
+            <nav class="nav">
+
+                <a class="active" href="loja.html">
+                    ▦ &nbsp; Visão geral
+                </a>
+
+                <a href="#pedidos">
+                    ＋ &nbsp; Pedidos
+                </a>
+
+                <a href="#mapa">
+                    ⌖ &nbsp; Acompanhar entregas
+                </a>
+
+                <a href="#ganhos">
+                    ＄ &nbsp; Financeiro
+                </a>
+
+            </nav>
+
+            <div class="side-foot">
+                VERDY • Central de ajuda
+                <br>
+                Precisa de suporte? Fale com nossa equipe.
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main">
+
+            <!-- MENU PARA DISPOSITIVOS MÓVEIS -->
+            <nav class="mobile-nav">
+
+                <a class="active" href="loja.html">
+                    Loja
+                </a>
+
+                <a href="entregador.html">
+                    Entregador
+                </a>
+
+                <a href="perfil.html">
+                    Trocar perfil
+                </a>
+
+            </nav>
+
+            <!-- CABEÇALHO -->
+            <header class="top">
+
+                <div>
+
+                    <div class="eyebrow">
+                        PAINEL DA LOJA
+                    </div>
+
+                    <h1>
+                        Visão geral da operação
+                    </h1>
+
+                </div>
+
+                <div class="profile">
+
+                    <span>
+                        Mercado Boa Praça
+                    </span>
+
+                    <div class="avatar">
+                        BP
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- INDICADORES DA LOJA -->
+            <section class="stats">
+
+                <article class="card">
+
+                    <div class="stat-label">
+                        Pedidos em andamento
+                    </div>
+
+                    <div class="stat-value" id="activeCount">
+                        04
+                    </div>
+
+                    <div class="stat-note">
+                        Aguardando ou em rota
+                    </div>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="stat-label">
+                        Entregas concluídas hoje
+                    </div>
+
+                    <div class="stat-value">
+                        28
+                    </div>
+
+                    <div class="stat-note">
+                        Pedidos finalizados
+                    </div>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="stat-label">
+                        Entregadores próximos
+                    </div>
+
+                    <div class="stat-value">
+                        09
+                    </div>
+
+                    <div class="stat-note">
+                        Disponíveis na região
+                    </div>
+
+                </article>
+
+                <article class="card" id="ganhos">
+
+                    <div class="stat-label">
+                        Saldo da loja
+                    </div>
+
+                    <div class="stat-value">
+                        R$ 486,50
+                    </div>
+
+                    <div class="stat-note">
+                        Saldo demonstrativo
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- MAPA E FORMULÁRIO DE PEDIDOS -->
+            <section class="cols">
+
+                <!-- MAPA DAS ENTREGAS -->
+                <article class="card" id="mapa">
+
+                    <div class="section-title">
+
+                        <h2>
+                            Mapa das entregas
+                        </h2>
+
+                        <span>
+                            ● Operação demonstrativa
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="storeMap"
+                        class="map"
+                    ></div>
+
+                    <div class="map-note">
+                        Mapa via Leaflet + OpenStreetMap.
+                        Os marcadores são exemplos; a localização
+                        real virá do backend.
+                    </div>
+
+                </article>
+
+                <!-- FORMULÁRIO PARA ADICIONAR PEDIDOS -->
+                <article class="card">
+
+                    <div class="section-title">
+
+                        <h2>
+                            Adicionar pedido
+                        </h2>
+
+                        <span>
+                            NOVO
+                        </span>
+
+                    </div>
+
+                    <form id="orderForm">
+
+                        <!-- IDENTIFICAÇÃO DO PEDIDO -->
+                        <div class="field">
+
+                            <label for="orderName">
+                                Identificação do pedido
+                            </label>
+
+                            <input
+                                id="orderName"
+                                type="text"
+                                placeholder="Ex.: Pedido #2051"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- ENDEREÇO DE DESTINO -->
+                        <div class="field">
+
+                            <label for="orderAddress">
+                                Endereço de destino
+                            </label>
+
+                            <input
+                                id="orderAddress"
+                                type="text"
+                                placeholder="Rua, número e bairro"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- VALOR DA ENTREGA -->
+                        <div class="field">
+
+                            <label for="orderValue">
+                                Valor da entrega (R$)
+                            </label>
+
+                            <input
+                                id="orderValue"
+                                type="number"
+                                min="1"
+                                step=".5"
+                                placeholder="12.50"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- BOTÃO DE CADASTRO -->
+                        <button class="btn" type="submit">
+                            ＋ Adicionar pedido
+                        </button>
+
+                    </form>
+
+                    <p class="notice">
+                        No protótipo, o pedido é adicionado à lista
+                        local da tela. Ainda não é enviado a um entregador.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- LISTA DE PEDIDOS RECENTES -->
+            <section
+                class="card"
+                id="pedidos"
+                style="margin-top: 15px;"
+            >
+
+                <div class="section-title">
+
+                    <h2>
+                        Pedidos recentes
+                    </h2>
+
+                    <span id="ordersLabel">
+                        4 pedidos
+                    </span>
+
+                </div>
+
+                <div class="table-scroll">
+
+                    <table class="orders">
+
+                        <thead>
+
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Destino</th>
+                                <th>Entregador</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="ordersBody">
+
+                            <tr>
+
+                                <td>
+                                    <strong>#VD-2048</strong>
+                                </td>
+
+                                <td>
+                                    Rua das Flores, 120
+                                </td>
+
+                                <td>
+                                    Lucas M.
+                                </td>
+
+                                <td>
+                                    R$ 12,50
+                                </td>
+
+                                <td>
+                                    <span class="pill">
+                                        Em trânsito
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>
+                                    <strong>#VD-2047</strong>
+                                </td>
+
+                                <td>
+                                    Av. Central, 890
+                                </td>
+
+                                <td>
+                                    Marina S.
+                                </td>
+
+                                <td>
+                                    R$ 15,00
+                                </td>
+
+                                <td>
+                                    <span class="pill blue">
+                                        Retirado
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>
+                                    <strong>#VD-2046</strong>
+                                </td>
+
+                                <td>
+                                    Rua do Porto, 45
+                                </td>
+
+                                <td>
+                                    Aguardando
+                                </td>
+
+                                <td>
+                                    R$ 10,00
+                                </td>
+
+                                <td>
+                                    <span class="pill yellow">
+                                        Buscando entregador
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>
+                                    <strong>#VD-2045</strong>
+                                </td>
+
+                                <td>
+                                    Alameda Verde, 72
+                                </td>
+
+                                <td>
+                                    João P.
+                                </td>
+
+                                <td>
+                                    R$ 13,50
+                                </td>
+
+                                <td>
+                                    <span class="pill">
+                                        Concluída
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- BIBLIOTECA LEAFLET -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- FUNCIONALIDADES DO PAINEL DA LOJA -->
+    <script>
+
+        // INICIALIZAÇÃO DO MAPA
+        const map = L.map('storeMap').setView(
+            [-23.5505, -46.6333],
+            13
+        );
+
+        // CAMADA DE MAPAS DO OPENSTREETMAP
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap'
+            }
+        ).addTo(map);
+
+
+        // LOCALIZAÇÃO DA LOJA
+        const shop = [
+            -23.5505,
+            -46.6333
+        ];
+
+        L.marker(shop)
+            .addTo(map)
+            .bindPopup('Mercado Boa Praça · Loja');
+
+
+        // LOCALIZAÇÕES DEMONSTRATIVAS DAS ENTREGAS
+        const spots = [
+            [-23.544, -46.625],
+            [-23.559, -46.642],
+            [-23.535, -46.647]
+        ];
+
+
+        // ADICIONA OS MARCADORES DOS PEDIDOS
+        spots.forEach((point, index) => {
+
+            L.marker(point)
+                .addTo(map)
+                .bindPopup(
+                    'Pedido VERDY #' + (2048 - index) +
+                    ' · Em andamento'
+                );
+
+        });
+
+
+        // CONTADOR INICIAL DE PEDIDOS
+        let count = 4;
+
+
+        // CADASTRO DE NOVOS PEDIDOS
+        document
+            .getElementById('orderForm')
+            .addEventListener('submit', (event) => {
+
+                // Impede o recarregamento da página
+                event.preventDefault();
+
+
+                // ATUALIZA O CONTADOR
+                count++;
+
+
+                // OBTÉM OS DADOS DO FORMULÁRIO
+                const name = document
+                    .getElementById('orderName')
+                    .value;
+
+                const address = document
+                    .getElementById('orderAddress')
+                    .value;
+
+                const value = Number(
+                    document.getElementById('orderValue').value
+                )
+                    .toFixed(2)
+                    .replace('.', ',');
+
+
+                // CRIA UMA NOVA LINHA NA TABELA
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td><strong></strong></td>
+                    <td></td>
+                    <td>Aguardando</td>
+                    <td>R$ ${value}</td>
+                    <td>
+                        <span class="pill yellow">
+                            Novo pedido
+                        </span>
+                    </td>
+                `;
+
+
+                // PREENCHE OS DADOS DO NOVO PEDIDO
+                row.children[0].firstChild.textContent = name;
+                row.children[1].textContent = address;
+
+
+                // ADICIONA O PEDIDO NO INÍCIO DA TABELA
+                document
+                    .getElementById('ordersBody')
+                    .prepend(row);
+
+
+                // ATUALIZA OS INDICADORES
+                document
+                    .getElementById('activeCount')
+                    .textContent = String(count).padStart(2, '0');
+
+                document
+                    .getElementById('ordersLabel')
+                    .textContent = count + ' pedidos';
+
+
+                // CRIA UM MARCADOR DEMONSTRATIVO NO MAPA
+                const marker = L.marker([
+                    shop[0] + (Math.random() - 0.5) * 0.025,
+                    shop[1] + (Math.random() - 0.5) * 0.03
+                ])
+                    .addTo(map)
+                    .bindPopup(name + ' · ' + address);
+
+
+                // ABRE O POPUP DO NOVO PEDIDO
+                marker.openPopup();
+
+
+                // LIMPA O FORMULÁRIO
+                event.target.reset();
+
+            });
+
+    </script>
+
+</body>
+
+</html>
