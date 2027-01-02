@@ -1,4 +1,142 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrar | VERDY</title><link rel="stylesheet" href="styles.css"></head><body>
-<div class="login-wrap"><section class="login-art"><div class="login-brand"><img src="assets/verdy-logo.png" alt="Logo VERDY"><h1>Seu caminho. Nossa conexão.</h1><p>Uma plataforma simples para aproximar lojas, entregadores e destinos.</p></div></section>
-<section class="login-form-area"><form class="login-box" id="loginForm"><img class="mini-logo" src="assets/verdy-logo.png" alt="VERDY"><div class="eyebrow">BEM-VINDO À VERDY</div><h2>Entre na sua conta</h2><p>Acesse sua área de trabalho para continuar.</p><div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="seuemail@exemplo.com" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Digite sua senha" required minlength="4"></div><button class="btn" type="submit">Entrar na plataforma →</button><div class="login-hint">Protótipo demonstrativo: use qualquer e-mail válido e uma senha com pelo menos 4 caracteres. A autenticação real será conectada ao backend depois.</div></form></section></div>
-<script>document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();sessionStorage.setItem('verdyUser',document.getElementById('email').value);location.href='perfil.html'});</script></body></html>
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Entrar | VERDY</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="login-wrap">
+
+        <!-- ÁREA VISUAL DA MARCA -->
+        <section class="login-art">
+
+            <div class="login-brand">
+
+                <img
+                    src="assets/verdy-logo.png"
+                    alt="Logo VERDY"
+                >
+
+                <h1>
+                    Seu caminho. Nossa conexão.
+                </h1>
+
+                <p>
+                    Uma plataforma simples para aproximar lojas,
+                    entregadores e destinos.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ÁREA DO FORMULÁRIO DE LOGIN -->
+        <section class="login-form-area">
+
+            <form class="login-box" id="loginForm">
+
+                <img
+                    class="mini-logo"
+                    src="assets/verdy-logo.png"
+                    alt="VERDY"
+                >
+
+                <div class="eyebrow">
+                    BEM-VINDO À VERDY
+                </div>
+
+                <h2>
+                    Entre na sua conta
+                </h2>
+
+                <p>
+                    Acesse sua área de trabalho para continuar.
+                </p>
+
+                <!-- CAMPO DE E-MAIL -->
+                <div class="field">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="seuemail@exemplo.com"
+                        required
+                    >
+
+                </div>
+
+                <!-- CAMPO DE SENHA -->
+                <div class="field">
+
+                    <label for="password">
+                        Senha
+                    </label>
+
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Digite sua senha"
+                        required
+                        minlength="4"
+                    >
+
+                </div>
+
+                <!-- BOTÃO DE ENTRADA -->
+                <button class="btn" type="submit">
+                    Entrar na plataforma →
+                </button>
+
+                <!-- AVISO DO PROTÓTIPO -->
+                <div class="login-hint">
+
+                    Protótipo demonstrativo: use qualquer e-mail válido
+                    e uma senha com pelo menos 4 caracteres.
+                    A autenticação real será conectada ao backend depois.
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <!-- SCRIPT DE AUTENTICAÇÃO DEMONSTRATIVA -->
+    <script>
+
+        document
+            .getElementById('loginForm')
+            .addEventListener('submit', (event) => {
+
+                // Impede o envio tradicional do formulário
+                event.preventDefault();
+
+                // Obtém o e-mail informado pelo usuário
+                const email = document.getElementById('email').value;
+
+                // Armazena o usuário na sessão do navegador
+                sessionStorage.setItem('verdyUser', email);
+
+                // Redireciona para a escolha de perfil
+                location.href = 'perfil.html';
+
+            });
+
+    </script>
+
+</body>
+
+</html>
